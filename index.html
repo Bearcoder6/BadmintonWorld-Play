@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#051224"/>
 <title>羽球世界 · Badminton World</title>
 <link rel="icon" href="./mark.svg" type="image/svg+xml"/>
-<link rel="preload" href="./keyart7.png" as="image"/>
-  <script type="module" crossorigin src="./assets/index-D_iZUmFr.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C1Ib8wIh.css">
+<link rel="preload" href="./keyart7.webp" as="image"/>
+  <script type="module" crossorigin src="./assets/index-Bb3FR3TZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DOB4ALuQ.css">
 </head>
 <body>
 <canvas id="court"></canvas>
 <section id="home">
-  <div id="cover"><img id="photo" src="./keyart7.png" fetchpriority="high" alt=""/></div>
+  <div id="cover"><img id="photo" src="./keyart7.webp" fetchpriority="high" alt=""/></div>
   <header><div class="brand"><img src="./mark.svg"/>BADMINTON <b>WORLD</b></div></header>
   <main>
     <h1><span>羽球世界</span><i aria-hidden="true"></i></h1>
@@ -65,7 +65,7 @@
   </aside>
   <button id="drill" hidden title="切换练习内容 (T)"><i data-icon="train"></i><span></span><i data-icon="right"></i></button>
   <div id="telemetry"><p></p><strong></strong><small> km/h</small><em></em></div>
-  <button id="jump" aria-label="起跳" title="空格起跳，接着滑动击球" hidden><i data-icon="up"></i><span>起跳</span><kbd>空格</kbd><b></b></button>
+  <button id="jump" aria-label="起跳" title="空格起跳，接着滑动击球" hidden><i data-icon="up"></i><span>起跳</span><small>按住滑动</small><kbd>空格</kbd><b></b></button>
   <div id="cue"><strong></strong><div></div></div>
   <div id="meter" hidden><span></span><b></b><i></i></div>
   <div id="stick" hidden><div></div></div>
@@ -83,10 +83,32 @@
 </nav>
 <dialog id="options" aria-labelledby="optionsTitle">
   <header><h2 id="optionsTitle">画面设置</h2><button id="optionsClose" class="icon" aria-label="关闭"><i data-icon="close"></i></button></header>
+  <button id="touchSetup" type="button" hidden><i data-icon="touch"></i>触控手感 <span></span><i data-icon="right"></i></button>
   <div id="quality" role="group" aria-label="画质预设"></div>
   <label><input type="checkbox" id="fpsToggle"/>显示帧率</label>
   <label><input type="checkbox" id="films"/>赛前与得分特写</label>
   <button class="primary" id="optionsDone">完成</button>
+</dialog>
+<dialog id="thumb" aria-labelledby="thumbTitle">
+  <header><h2 id="thumbTitle">触控手感</h2><button id="thumbDone" type="button">完成</button></header>
+  <div id="thumbGrid">
+    <div class="thumbOptions">
+      <h3>挥拍手</h3>
+      <div id="handSide" role="group" aria-label="挥拍手">
+        <button data-hand="left">左手</button><button data-hand="right">右手</button>
+      </div>
+      <h3>满力划距</h3>
+      <div id="thumbTravel" role="group" aria-label="满力划距">
+        <button data-travel="short">短</button><button data-travel="normal">标准</button><button data-travel="long">长</button>
+      </div>
+    </div>
+    <div id="thumbTest">
+      <div><strong id="thumbRead">试划一次</strong><output id="thumbAmount"></output></div>
+      <canvas id="thumbPad" aria-label="触控力度试划区"></canvas>
+      <i id="thumbTarget"></i>
+    </div>
+  </div>
+  <p id="thumbHelp"></p>
 </dialog>
 <dialog id="outfit" aria-labelledby="outfitTitle"></dialog>
 <dialog id="roster" aria-labelledby="rosterTitle">
@@ -97,6 +119,7 @@
   <button id="rosterDone" class="primary">完成</button>
 </dialog>
 <div id="overlay" hidden>
+  <button id="touchPause" type="button" hidden><i data-icon="touch"></i>触控手感</button>
   <article id="dialog">
     <small id="state"></small>
     <h2 id="headline"></h2>
@@ -135,7 +158,7 @@
         <div id="tabs"></div>
         <div id="moves"></div>
         <div id="keys"><p><kbd>空格</kbd> 起跳或冲刺　<kbd>Q</kbd> 轻点　<kbd>V</kbd> 视角　<kbd>Esc</kbd> 暂停</p>
-        <p>对手出拍后再滑动。空格遇高球起跳，低球冲刺，Shift 可单独冲刺。触屏点同名按钮。WASD 或摇杆跑位。连续跳会变矮，落地须缓冲。金环标来球，橙环提示压线风险。暂停可慢放。</p></div>
+        <p>对手出拍后再滑动。空格遇高球起跳，低球冲刺，Shift 可单独冲刺。触屏按住起跳或冲刺键划动可直接出拍。WASD 或摇杆跑位。连续跳会变矮，落地须缓冲。金环标来球，橙环提示压线风险。暂停可慢放。</p></div>
       </div>
       <div class="pad">
         <canvas id="pad"></canvas>
