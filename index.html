@@ -7,8 +7,8 @@
 <title>羽球世界 · Badminton World</title>
 <link rel="icon" href="./mark.svg" type="image/svg+xml"/>
 <link rel="preload" href="./keyart7.webp" as="image"/>
-  <script type="module" crossorigin src="./assets/index-DWDhgca1.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D-F53uIF.css">
+  <script type="module" crossorigin src="./assets/index-DF3ceeHC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CcOp1mXn.css">
 </head>
 <body>
 <canvas id="court"></canvas>
@@ -69,6 +69,7 @@
   </aside>
   <button id="drill" hidden title="切换练习内容 (T)"><i data-icon="train"></i><span></span><i data-icon="right"></i></button>
   <div id="telemetry"><p></p><strong></strong><small> km/h</small><em></em></div>
+  <span id="home28" class="origin28" hidden aria-hidden="true"></span>
   <button id="jump" aria-label="起跳" title="空格起跳，接着滑动击球" hidden><i data-icon="up"></i><span>起跳</span><small>按住滑动</small><kbd>空格</kbd><b></b></button>
   <div id="cue" role="status" aria-atomic="true"><strong></strong><div></div></div>
   <div id="meter" hidden><span></span><b></b><i></i></div>
@@ -115,7 +116,21 @@
       <i id="thumbTarget"></i>
     </div>
   </div>
+  <button type="button" id="fitReach" hidden>调整竖屏键位<i data-icon="right"></i></button>
   <p id="thumbHelp"></p>
+</dialog>
+<dialog id="reach28" aria-labelledby="reachTitle">
+  <header>
+    <button id="reachCancel" type="button">取消</button>
+    <button id="reachReset" type="button">还原</button>
+    <button id="reachDone" type="button">完成</button>
+  </header>
+  <h2 id="reachTitle">拖动动作键</h2>
+  <p>把起跳和冲刺放在拇指顺手的位置。<br>圆点是普通挥拍的建议起点。</p>
+  <div id="reachZone" aria-hidden="true">
+    <span class="origin28"></span><i></i>
+  </div>
+  <button id="reachMove" type="button" aria-label="拖动或用方向键移动起跳和冲刺键">起跳</button>
 </dialog>
 <dialog id="outfit" aria-labelledby="outfitTitle"></dialog>
 <dialog id="roster" aria-labelledby="rosterTitle">
