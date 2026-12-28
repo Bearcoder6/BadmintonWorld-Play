@@ -7,8 +7,8 @@
 <title>羽球世界 · Badminton World</title>
 <link rel="icon" href="./mark.svg" type="image/svg+xml"/>
 <link rel="preload" href="./keyart7.webp" as="image"/>
-  <script type="module" crossorigin src="./assets/index-B4BJjzmx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DOB4ALuQ.css">
+  <script type="module" crossorigin src="./assets/index-DWDhgca1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D-F53uIF.css">
 </head>
 <body>
 <canvas id="court"></canvas>
@@ -16,7 +16,11 @@
   <div id="cover"><img id="photo" src="./keyart7.webp" fetchpriority="high" alt=""/></div>
   <header><div class="brand"><img src="./mark.svg"/>BADMINTON <b>WORLD</b></div></header>
   <main>
-    <h1><span>羽球世界</span><i aria-hidden="true"></i></h1>
+    <h1 aria-label="羽球世界"><svg viewBox="0 0 100 100" aria-hidden="true" class="wing">
+      <path fill="currentColor" d="M5 8H48V82Q48 94 36 94H24L20 82H32Q35 82 35 79V20H5ZM51 8H95V82Q95 94 83 94H71L67 82H79Q82 82 82 79V20H51Z"/>
+      <path fill="currentColor" d="M3 32L13 26 29 42 19 49ZM50 32L60 26 76 42 66 49Z"/>
+      <path fill="var(--a)" d="M0 65L30 48V62L5 78ZM47 65L77 48V62L52 78Z"/>
+    </svg><span aria-hidden="true">球世界</span></h1>
     <div id="modes" role="group" aria-label="比赛模式">
       <button id="singles" aria-pressed="true">单打比赛</button>
       <button id="practice" aria-pressed="false">自由练习</button>
@@ -24,15 +28,15 @@
       <button id="tour" aria-pressed="false">公开赛</button>
     </div>
     <div id="choices"></div>
-    <div class="actions">
+    <div class="actions" role="group" aria-label="开始游戏" aria-describedby="tip">
       <button id="play" class="primary"><b>开始比赛</b><small>单局 21 分制</small><i data-icon="go"></i></button>
       <button id="train" class="primary" hidden><b>开始练习</b><small>不限回合</small><i data-icon="go"></i></button>
       <button id="cupPlay" class="primary" hidden><b>查看赛程</b><small>3 轮 · 7 分制</small><i data-icon="go"></i></button>
       <button id="targetPlay" class="primary" hidden><b>开始挑战</b><small>12 球</small><i data-icon="go"></i></button>
+      <button id="learn"><span>新手跟练</span></button>
     </div>
     <div id="error" hidden></div>
   </main>
-  <button id="learn"><i data-icon="train"></i><span>新手跟练</span><i data-icon="right"></i></button>
   <footer><i data-icon="mouse" id="pointerIcon"></i><span id="tip">按住鼠标左键滑动挥拍，划得越长，击球越有力</span></footer>
 </section>
 <dialog id="draw" aria-labelledby="tourTitle"></dialog>
@@ -66,19 +70,22 @@
   <button id="drill" hidden title="切换练习内容 (T)"><i data-icon="train"></i><span></span><i data-icon="right"></i></button>
   <div id="telemetry"><p></p><strong></strong><small> km/h</small><em></em></div>
   <button id="jump" aria-label="起跳" title="空格起跳，接着滑动击球" hidden><i data-icon="up"></i><span>起跳</span><small>按住滑动</small><kbd>空格</kbd><b></b></button>
-  <div id="cue"><strong></strong><div></div></div>
+  <div id="cue" role="status" aria-atomic="true"><strong></strong><div></div></div>
   <div id="meter" hidden><span></span><b></b><i></i></div>
   <div id="stick" hidden><div></div></div>
-  <div id="result" hidden><b></b><p></p></div>
+  <div id="result" role="status" aria-atomic="true" hidden><b></b><p></p></div>
 </section>
 <canvas id="ink"></canvas>
 <nav>
   <button id="players" class="icon" aria-label="球员配置"><i data-icon="bot"></i><span>球员配置</span></button>
+  <div id="utility">
   <button id="help" class="icon" aria-label="操作指南"><i data-icon="help"></i><span>操作指南</span></button>
-  <button id="view" class="icon" title="切换视角 (V)" hidden><i data-icon="eye"></i><span>第三人称</span></button>
-  <button id="graphics" title="画面设置" aria-label="画面设置" class="icon"><i data-icon="settings"></i></button>
   <button id="sound" class="icon" title="关闭音效 (M)" aria-label="关闭音效"><i data-icon="volume"></i></button>
   <button id="full" class="icon" title="全屏 (F)" aria-label="全屏"><i data-icon="full"></i></button>
+  </div>
+  <button id="graphics" title="画面设置" aria-label="画面设置" class="icon"><i data-icon="settings"></i></button>
+  <button id="view" class="icon" title="切换视角 (V)" hidden><i data-icon="eye"></i><span>第三人称</span></button>
+  <button id="more" class="icon" aria-label="更多操作" title="更多操作" aria-controls="utility" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   <button id="pause" class="icon" title="暂停 (Esc)" aria-label="暂停" hidden><i data-icon="pause"></i></button>
 </nav>
 <dialog id="options" aria-labelledby="optionsTitle">
@@ -115,7 +122,7 @@
   <header><h2 id="rosterTitle">球员配置</h2>
   <button id="openOutfit" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3a3.6 3.6 0 0 0 7 0L22 6.6l-2.6 5-2-1V21H6.6V10.6l-2 1L2 6.6Z"/></svg>我的装备</button><button id="rosterClose" class="icon" aria-label="完成"><i data-icon="close"></i></button></header>
   <div class="teams"><section></section><section></section></div>
-  <p>双方各有 300 点能力值。跑动不耗体力。起跳和挥拍会消耗体力，连续起跳的高度会下降。选择自动保存。</p>
+  <p>双方总能力相同，可自由搭配。</p>
   <button id="rosterDone" class="primary">完成</button>
 </dialog>
 <div id="overlay" hidden>
@@ -123,7 +130,12 @@
   <article id="dialog">
     <small id="state"></small>
     <h2 id="headline"></h2>
-    <div id="stats"></div>
+    <div id="pauseLine" hidden></div>
+    <button id="detailToggle" aria-expanded="false" aria-controls="pauseData" hidden>查看数据</button>
+    <div id="pauseData"><div id="stats"></div>
+      <div id="lastShot" hidden></div>
+      <label id="liveOption"><input type="checkbox" id="moreData">场上显示拍数、体力和球速</label>
+    </div>
     <button id="continue" class="primary">继续比赛</button>
     <div id="reports"><button id="rewind" class="secondary" hidden>慢放回看</button><button id="inspect" class="secondary" hidden>战术复盘</button></div>
     <button id="seriesStart" class="secondary" hidden></button>
@@ -158,7 +170,7 @@
         <div id="tabs"></div>
         <div id="moves"></div>
         <div id="keys"><p><kbd>空格</kbd> 起跳或冲刺　<kbd>Q</kbd> 轻点　<kbd>V</kbd> 视角　<kbd>Esc</kbd> 暂停</p>
-        <p>对手出拍后再滑动。空格遇高球起跳，低球冲刺，Shift 可单独冲刺。触屏按住起跳或冲刺键划动可直接出拍。WASD 或摇杆跑位。连续跳会变矮，落地须缓冲。金环标来球，橙环提示压线风险。暂停可慢放。</p></div>
+        <p>对手出拍后按住左键划动，松开击球。用 WASD 跑位，Shift 冲刺。</p></div>
       </div>
       <div class="pad">
         <canvas id="pad"></canvas>
@@ -166,7 +178,7 @@
         <div id="readout"></div>
       </div>
     </div>
-    <p class="footnote">从白点起笔。直划沿触球时的站位打，斜划变线，划得越长越有力。劈吊和滑板看收尾方向。</p>
+    <p class="footnote">直划打同路，斜划变线。划得越长，击球越有力。</p>
   </article>
 </div>
 </body>
