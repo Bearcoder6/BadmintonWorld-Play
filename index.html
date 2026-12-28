@@ -7,8 +7,8 @@
 <title>羽球世界 · Badminton World</title>
 <link rel="icon" href="./mark.svg" type="image/svg+xml"/>
 <link rel="preload" href="./keyart7.webp" as="image"/>
-  <script type="module" crossorigin src="./assets/index-BC2rVkN-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-xmS4WUfz.css">
+  <script type="module" crossorigin src="./assets/index-A2puKX_f.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-9qJWA7xP.css">
 </head>
 <body>
 <canvas id="court"></canvas>
@@ -52,6 +52,11 @@
     </div>
     <div id="error" hidden></div>
   </main>
+  <a id="supportAuthor" href="https://github.com/Bearcoder6/BadmintonWorld-Play" target="_blank" rel="noopener noreferrer" aria-label="免费支持作者，在新标签页打开 GitHub 试玩仓库，点击 Star">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.2 3 6.3 7 1-5 5 1.2 7L12 18.2 5.8 21.5 7 14.5l-5-5 7-1Z"/></svg>
+    免费支持作者<span>GitHub Star</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+  </a>
   <footer><i data-icon="mouse" id="pointerIcon"></i><span id="tip">按住鼠标左键滑动挥拍，划得越长，击球越有力</span></footer>
 </section>
 <dialog id="draw" aria-labelledby="tourTitle"></dialog>
@@ -101,6 +106,12 @@
   <div id="utility">
   <button id="help" class="icon" aria-label="操作指南"><i data-icon="help"></i><span>操作指南</span></button>
   <button id="sound" class="icon" title="关闭音效 (M)" aria-label="关闭音效"><i data-icon="volume"></i></button>
+  <button id="turnScreen" class="icon" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 7a5 5 0 0 1 5-5h5m-3.2 3L13 2m-3.2-3L13 2" transform="translate(0 2)"/>
+      <rect x="2.5" y="11" width="19" height="11" rx="2.5"/><path d="M18 15v3"/>
+    </svg><span>横屏</span>
+  </button>
   <button id="full" class="icon" title="全屏 (F)" aria-label="全屏"><i data-icon="full"></i></button>
   </div>
   <button id="graphics" title="画面设置" aria-label="画面设置" class="icon"><i data-icon="settings"></i></button>
