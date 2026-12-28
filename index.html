@@ -7,8 +7,8 @@
 <title>羽球世界 · Badminton World</title>
 <link rel="icon" href="./mark.svg" type="image/svg+xml"/>
 <link rel="preload" href="./keyart7.webp" as="image"/>
-  <script type="module" crossorigin src="./assets/index-DF3ceeHC.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CcOp1mXn.css">
+  <script type="module" crossorigin src="./assets/index-RV9saW7Z.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DKwU8JAn.css">
 </head>
 <body>
 <canvas id="court"></canvas>
@@ -52,6 +52,10 @@
     <div class="scTitle" id="mode"></div>
     <div class="row"><b>你</b><small>LIN</small><span>●</span><em>0</em></div>
     <div class="row"><b>对手</b><small>KANG</small><span>●</span><em>0</em></div>
+    <div id="burst29" role="meter" aria-label="起跳与冲刺体力" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" title="起跳和冲刺共用体力，每次消耗一格">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1h5L9.2 6H14L4 16l2.6-7H2Z"/></svg>
+      <div><b></b></div>
+    </div>
     <div id="rally"></div>
     <div id="pointAlert" hidden></div>
   </aside>
@@ -185,7 +189,7 @@
         <div id="tabs"></div>
         <div id="moves"></div>
         <div id="keys"><p><kbd>空格</kbd> 起跳或冲刺　<kbd>Q</kbd> 轻点　<kbd>V</kbd> 视角　<kbd>Esc</kbd> 暂停</p>
-        <p>对手出拍后按住左键划动，松开击球。用 WASD 跑位，Shift 冲刺。</p></div>
+        <p>按住左键划动，松开击球。WASD 跑位，Shift 冲刺。起跳或冲刺消耗一格体力。智能跑位下提前挥拍可自动冲刺。</p></div>
       </div>
       <div class="pad">
         <canvas id="pad"></canvas>
