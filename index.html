@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="theme-color" content="#051224"/>
+<title>羽球世界 · Badminton World</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml"/>
+<link rel="preload" href="./keyart7.png" as="image"/>
+  <script type="module" crossorigin src="./assets/index-D_iZUmFr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C1Ib8wIh.css">
+</head>
+<body>
+<canvas id="court"></canvas>
+<section id="home">
+  <div id="cover"><img id="photo" src="./keyart7.png" fetchpriority="high" alt=""/></div>
+  <header><div class="brand"><img src="./mark.svg"/>BADMINTON <b>WORLD</b></div></header>
+  <main>
+    <h1><span>羽球世界</span><i aria-hidden="true"></i></h1>
+    <div id="modes" role="group" aria-label="比赛模式">
+      <button id="singles" aria-pressed="true">单打比赛</button>
+      <button id="practice" aria-pressed="false">自由练习</button>
+      <button id="placement" aria-pressed="false">落点挑战</button>
+      <button id="tour" aria-pressed="false">公开赛</button>
+    </div>
+    <div id="choices"></div>
+    <div class="actions">
+      <button id="play" class="primary"><b>开始比赛</b><small>单局 21 分制</small><i data-icon="go"></i></button>
+      <button id="train" class="primary" hidden><b>开始练习</b><small>不限回合</small><i data-icon="go"></i></button>
+      <button id="cupPlay" class="primary" hidden><b>查看赛程</b><small>3 轮 · 7 分制</small><i data-icon="go"></i></button>
+      <button id="targetPlay" class="primary" hidden><b>开始挑战</b><small>12 球</small><i data-icon="go"></i></button>
+    </div>
+    <div id="error" hidden></div>
+  </main>
+  <button id="learn"><i data-icon="train"></i><span>新手跟练</span><i data-icon="right"></i></button>
+  <footer><i data-icon="mouse" id="pointerIcon"></i><span id="tip">按住鼠标左键滑动挥拍，划得越长，击球越有力</span></footer>
+</section>
+<dialog id="draw" aria-labelledby="tourTitle"></dialog>
+<div id="intro" hidden><div class="introCard"><div id="opener"></div><strong></strong><span></span><p></p></div><button id="skip" type="button">跳过<i data-icon="go"></i></button></div>
+<aside id="retryLead" hidden><div><b></b><span></span></div><small>先看回放，等对手触球后再划动</small><i></i></aside>
+<section id="hud" hidden>
+  <div id="handOff" hidden>现在划动</div>
+  <div id="fps" hidden></div>
+  <aside id="coach" hidden><small>新手跟练</small><b></b><strong></strong><div></div></aside>
+  <svg id="stencil" style="display:none" aria-label="跟着白点滑动"></svg>
+  <aside id="lesson" hidden><b></b><p></p><button id="toReport">返回复盘</button></aside>
+  <aside id="score">
+    <div class="scTitle" id="mode"></div>
+    <div class="row"><b>你</b><small>LIN</small><span>●</span><em>0</em></div>
+    <div class="row"><b>对手</b><small>KANG</small><span>●</span><em>0</em></div>
+    <div id="rally"></div>
+    <div id="pointAlert" hidden></div>
+  </aside>
+  <aside id="challenge" hidden>
+    <span>落点挑战</span><strong></strong><small></small>
+    <div id="attempts" aria-label="挑战进度"></div><p></p>
+    <svg id="zoneMap" viewBox="-3 -7.16 6 7.6" aria-label="目标和落点">
+      <rect x="-2.59" y="-6.7" width="5.18" height="6.7" fill="#075a54" stroke="#c0dfdc" stroke-width=".06"/>
+      <path d="M0-6.7 V-1.98 M-2.59-1.98 H2.59 M-2.59-5.94 H2.59" fill="none" stroke="#8abcd0" stroke-width=".04"/>
+      <path d="M-2.79 0H2.79" stroke="#fff" stroke-width=".105"/>
+      <circle id="area" r=".84" fill="#ffaf436b" stroke="#ffb04a" stroke-width=".095"/>
+      <circle id="bull" r=".22" fill="#ffbd60"/>
+      <circle id="arrowMark" r=".175" stroke="#011022" stroke-width=".07" fill="white"/>
+    </svg>
+  </aside>
+  <button id="drill" hidden title="切换练习内容 (T)"><i data-icon="train"></i><span></span><i data-icon="right"></i></button>
+  <div id="telemetry"><p></p><strong></strong><small> km/h</small><em></em></div>
+  <button id="jump" aria-label="起跳" title="空格起跳，接着滑动击球" hidden><i data-icon="up"></i><span>起跳</span><kbd>空格</kbd><b></b></button>
+  <div id="cue"><strong></strong><div></div></div>
+  <div id="meter" hidden><span></span><b></b><i></i></div>
+  <div id="stick" hidden><div></div></div>
+  <div id="result" hidden><b></b><p></p></div>
+</section>
+<canvas id="ink"></canvas>
+<nav>
+  <button id="players" class="icon" aria-label="球员配置"><i data-icon="bot"></i><span>球员配置</span></button>
+  <button id="help" class="icon" aria-label="操作指南"><i data-icon="help"></i><span>操作指南</span></button>
+  <button id="view" class="icon" title="切换视角 (V)" hidden><i data-icon="eye"></i><span>第三人称</span></button>
+  <button id="graphics" title="画面设置" aria-label="画面设置" class="icon"><i data-icon="settings"></i></button>
+  <button id="sound" class="icon" title="关闭音效 (M)" aria-label="关闭音效"><i data-icon="volume"></i></button>
+  <button id="full" class="icon" title="全屏 (F)" aria-label="全屏"><i data-icon="full"></i></button>
+  <button id="pause" class="icon" title="暂停 (Esc)" aria-label="暂停" hidden><i data-icon="pause"></i></button>
+</nav>
+<dialog id="options" aria-labelledby="optionsTitle">
+  <header><h2 id="optionsTitle">画面设置</h2><button id="optionsClose" class="icon" aria-label="关闭"><i data-icon="close"></i></button></header>
+  <div id="quality" role="group" aria-label="画质预设"></div>
+  <label><input type="checkbox" id="fpsToggle"/>显示帧率</label>
+  <label><input type="checkbox" id="films"/>赛前与得分特写</label>
+  <button class="primary" id="optionsDone">完成</button>
+</dialog>
+<dialog id="outfit" aria-labelledby="outfitTitle"></dialog>
+<dialog id="roster" aria-labelledby="rosterTitle">
+  <header><h2 id="rosterTitle">球员配置</h2>
+  <button id="openOutfit" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3a3.6 3.6 0 0 0 7 0L22 6.6l-2.6 5-2-1V21H6.6V10.6l-2 1L2 6.6Z"/></svg>我的装备</button><button id="rosterClose" class="icon" aria-label="完成"><i data-icon="close"></i></button></header>
+  <div class="teams"><section></section><section></section></div>
+  <p>双方各有 300 点能力值。跑动不耗体力。起跳和挥拍会消耗体力，连续起跳的高度会下降。选择自动保存。</p>
+  <button id="rosterDone" class="primary">完成</button>
+</dialog>
+<div id="overlay" hidden>
+  <article id="dialog">
+    <small id="state"></small>
+    <h2 id="headline"></h2>
+    <div id="stats"></div>
+    <button id="continue" class="primary">继续比赛</button>
+    <div id="reports"><button id="rewind" class="secondary" hidden>慢放回看</button><button id="inspect" class="secondary" hidden>战术复盘</button></div>
+    <button id="seriesStart" class="secondary" hidden></button>
+    <button id="restart" class="secondary">重新开始</button>
+    <button id="back" class="plain">返回主菜单</button>
+  </article>
+</div>
+<dialog id="analysis" aria-labelledby="analysisTitle"></dialog>
+<div id="review" hidden>
+  <div id="reviewShot"></div>
+  <div id="orbitTools">
+    <button id="focusPlayer" aria-label="切换跟拍球员">跟拍自己</button>
+    <button id="footView" aria-pressed="false" aria-label="脚步特写">脚步</button>
+    <button id="wide" aria-label="拉远镜头">−</button>
+    <button id="homeCamera" aria-label="复位镜头">拖动旋转</button>
+    <button id="closeup" aria-label="推进镜头">＋</button>
+  </div>
+  <div id="beats"><button id="replayAudio" aria-label="开启回放音效" aria-pressed="false"><i data-icon="mute"></i></button><button id="prevHit" aria-label="上一次击球"><i data-icon="left"></i></button><button id="stepBack" hidden aria-label="上一帧">−1</button><button id="seekHit">定位触球</button><button id="stepAhead" hidden aria-label="下一帧">+1</button><button id="nextHit" aria-label="下一次击球"><i data-icon="right"></i></button><button id="strokeLoop" aria-label="循环播放这一拍" aria-pressed="false" title="单拍循环">循环</button></div>
+  <div class="transport">
+    <button id="stopMotion">暂停</button>
+    <button id="rate">0.5×</button>
+    <div id="filmTrack"><div id="contacts" aria-hidden="true"></div><input type="range" id="seek" min="0" max="1" value="0" step="1" aria-label="回放进度"/></div>
+    <button id="reviewCam">侧面近景</button>
+    <button id="exitReview">返回</button>
+  </div>
+</div>
+<div id="guide" hidden>
+  <article>
+    <header><h2>操作指南</h2><button class="icon" id="close" aria-label="关闭"><i data-icon="close"></i></button></header>
+    <div class="manual">
+      <div class="book">
+        <div id="tabs"></div>
+        <div id="moves"></div>
+        <div id="keys"><p><kbd>空格</kbd> 起跳或冲刺　<kbd>Q</kbd> 轻点　<kbd>V</kbd> 视角　<kbd>Esc</kbd> 暂停</p>
+        <p>对手出拍后再滑动。空格遇高球起跳，低球冲刺，Shift 可单独冲刺。触屏点同名按钮。WASD 或摇杆跑位。连续跳会变矮，落地须缓冲。金环标来球，橙环提示压线风险。暂停可慢放。</p></div>
+      </div>
+      <div class="pad">
+        <canvas id="pad"></canvas>
+        <svg id="ghost" aria-hidden="true"></svg><div id="hint">沿虚线试划</div>
+        <div id="readout"></div>
+      </div>
+    </div>
+    <p class="footnote">点选球路查看示范。白点是起笔位置，划得越长越有力。劈吊和滑板看收尾方向，左右镜像也能打。</p>
+  </article>
+</div>
+</body>
+</html>
