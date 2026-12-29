@@ -1,10 +1,10 @@
-羽球世界 · Badminton World
+最后一拍 · RALLY 21
 
 本网站供玩家在线体验游戏。原创游戏代码及美术的权利由各自权利人保留。
 第三方组件及素材按各自许可使用，完整声明见本文件下方。
 本作品与任何真实球员、赛事、俱乐部及器材品牌均无隶属或代言关系。
 
-This is the browser distribution of Badminton World. No open-source
+This is the browser distribution of RALLY 21. No open-source
 license is granted for the original game code or original artwork.
 Third-party components retain their own licenses. Their notices follow.
 
@@ -46,7 +46,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Badminton World · court.wav
+RALLY 21 · court.wav
 
 The original recordings listed below are offered under CC0 1.0 Universal.
 https://creativecommons.org/publicdomain/zero/1.0/
@@ -367,9 +367,6 @@ Stroke templates derived from MultiSenseBadminton (Perception Neuron sensors).
 Seong et al., Scientific Data (2024). Dataset records CC0.
 https://doi.org/10.6084/m9.figshare.c.6725706.v1
 https://doi.org/10.1038/s41597-024-03144-z
-Aggregate match-pose observations from BST and ShuttleSet.
-https://github.com/Va6lue/BST-Badminton-Stroke-type-Transformer
-https://arxiv.org/abs/2306.04948
 
 Poly Haven, Bi Stretch, Rubberized Track and Rubber Tiles (CC0)
 The MIT License
